@@ -1,0 +1,410 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Bubutjie 💛</title>
+  <link rel="icon" type="image/png" href="Icon.png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400&display=swap');
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #0e0e10;
+      color: #f7f3ea;
+      overflow-x: hidden;
+    }
+
+    section {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+      transition: opacity 1s ease;
+    }
+
+    /* Landing Page */
+    #landing h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin: 0;
+      color: #d4af37;
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    }
+
+    #landing p {
+      font-size: 1.2rem;
+      margin: 10px 0 20px;
+      opacity: 0.8;
+    }
+
+    .btn {
+      background: #d4af37;
+      color: #0e0e10;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+    }
+
+    small {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #ffb6c1;
+      border-radius: 50%;
+      animation: float 6s infinite ease-in-out;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+    }
+
+    /* Gallery */
+    #gallery {
+      flex-direction: column;
+      background: #1a1a1a;
+      opacity: 0;
+      padding: 50px 20px;
+      display: none;
+    }
+
+    #gallery h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #d4af37;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    .grid-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .grid-item img {
+      width: 100%;
+      display: block;
+      border-radius: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .grid-item:hover img {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 10px;
+      background: rgba(0,0,0,0.6);
+      text-align: center;
+      font-size: 1rem;
+      color: #f7f3ea;
+    }
+
+    /* Story Overlay */
+    #storyOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(14,14,16,0.95);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    #storyOverlay.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    #storyContent {
+      max-width: 600px;
+      text-align: center;
+      color: #f7f3ea;
+      position: relative;
+    }
+
+    #storyContent img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #storyContent img.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #storyContent p {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    #storyContent p.show {
+      opacity: 1;
+    }
+
+    .closeBtn {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 2rem;
+      color: #d4af37;
+      cursor: pointer;
+    }
+
+    .navBtn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      color: #d4af37;
+      background: rgba(0,0,0,0.3);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+    }
+
+    .prevBtn { left: -60px; }
+    .nextBtn { right: -60px; }
+
+    /* Final Message */
+    #message {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 50px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #message h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #d4af37;
+      margin-bottom: 20px;
+    }
+
+    #message p {
+      font-size: 1.3rem;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <!-- Landing -->
+  <section id="landing">
+    <h1>Hi Lebogang (Bubutjie) 💛</h1>
+    <p>I made you a little corner of the internet, just for us.</p>
+    <button class="btn" onclick="enterSite()">Enter</button>
+    <small>Best experienced with sound on 🎧</small>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2>Our Memories</h2>
+    <div class="grid">
+      <div class="grid-item" onclick="showStory(0)">
+        <img src="First.jpg">
+        <div class="caption">Our very first picture together, a memory that started it all 💛</div>
+      </div>
+      <div class="grid-item" onclick="showStory(1)">
+        <img src="Second.jpg">
+        <div class="caption">The first time we met outside of school, my heart skipped a beat ❤️</div>
+      </div>
+      <div class="grid-item" onclick="showStory(2)">
+        <img src="Third.jpg">
+        <div class="caption">Our first special moment together at my house, forever cherished 🥰</div>
+      </div>
+      <div class="grid-item" onclick="showStory(3)">
+        <img src="Fourth.jpg">
+        <div class="caption">The first bouquet of flowers I gave you, just to see your smile 🌹</div>
+      </div>
+      <div class="grid-item" onclick="showStory(4)">
+        <img src="Fifth.jpg">
+        <div class="caption">Our last day of school together, the beginning of our forever 🎓💖</div>
+      </div>
+      <div class="grid-item" onclick="showStory(5)">
+        <img src="Sixth.jpg">
+        <div class="caption">The first time you visited me at work, my world felt complete 🌟</div>
+      </div>
+      <div class="grid-item" onclick="showStory(6)">
+        <img src="Seventh.jpg">
+        <div class="caption">Our first reunion in 2025, every second with you feels magical ✨</div>
+      </div>
+      <div class="grid-item" onclick="showStory(7)">
+        <img src="Eighth.jpg">
+        <div class="caption">Our 1-year anniversary, the day I promised to spend my life loving you forever 💍❤️</div>
+      </div>
+    </div>
+    <button class="btn" style="margin-top:40px;" onclick="showMessage()">Continue 💌</button>
+
+    <!-- Story Overlay -->
+    <div id="storyOverlay">
+      <div id="storyContent">
+        <span class="closeBtn" onclick="closeStory()">&times;</span>
+        <img id="storyImage" src="">
+        <p id="storyText"></p>
+        <button class="navBtn prevBtn" onclick="prevStory()">&#8249;</button>
+        <button class="navBtn nextBtn" onclick="nextStory()">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Message -->
+  <section id="message">
+    <h2>My Forever 💛</h2>
+    <p>
+      Bubutjie, every memory we’ve made together is a piece of my heart.  
+      From our first smile to our 1-year anniversary, I’ve fallen more in love with you every single day.  
+      This is only the beginning of our story, and I can’t wait to write the rest with you. 💍❤️
+    </p>
+  </section>
+
+  <!-- Music -->
+  <audio id="bgMusic" src="LoveSong.mp3" loop></audio>
+
+  <!-- Sparkles + Script -->
+  <script>
+    // Sparkles
+    for (let i = 0; i < 30; i++) {
+      let sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.style.left = Math.random() * 100 + "vw";
+      sparkle.style.top = Math.random() * 100 + "vh";
+      sparkle.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(sparkle);
+    }
+
+    const stories = [
+      { img: "First.jpg", text: "Our very first picture together, a memory that started it all 💛" },
+      { img: "Second.jpg", text: "The first time we met outside of school, my heart skipped a beat ❤️" },
+      { img: "Third.jpg", text: "Our first special moment together at my house, forever cherished 🥰" },
+      { img: "Fourth.jpg", text: "The first bouquet of flowers I gave you, just to see your smile 🌹" },
+      { img: "Fifth.jpg", text: "Our last day of school together, the beginning of our forever 🎓💖" },
+      { img: "Sixth.jpg", text: "The first time you visited me at work, my world felt complete 🌟" },
+      { img: "Seventh.jpg", text: "Our first reunion in 2025, every second with you feels magical ✨" },
+      { img: "Eigth.jpg", text: "Our 1-year anniversary, the day I promised to spend my life loving you forever 💍❤️" }
+    ];
+
+    let currentStory = 0;
+
+    function enterSite() {
+      const landing = document.getElementById("landing");
+      const gallery = document.getElementById("gallery");
+      const music = document.getElementById("bgMusic");
+
+      landing.style.opacity = 0;
+      setTimeout(() => {
+        landing.style.display = "none";
+        gallery.style.display = "flex";
+        setTimeout(() => gallery.style.opacity = 1, 50);
+        music.play().catch(err => console.log("Autoplay blocked:", err));
+      }, 1000);
+    }
+
+    function showStory(index) {
+      currentStory = index;
+      const overlay = document.getElementById("storyOverlay");
+      const storyImg = document.getElementById("storyImage");
+      const storyText = document.getElementById("storyText");
+
+      storyImg.classList.remove("show");
+      storyText.classList.remove("show");
+
+      setTimeout(() => {
+        storyImg.src = stories[index].img;
+        storyText.textContent = stories[index].text;
+        storyImg.onload = () => {
+          storyImg.classList.add("show");
+          storyText.classList.add("show");
+        };
+      }, 200);
+
+      overlay.style.display = "flex";
+      setTimeout(() => overlay.classList.add("show"), 10);
+    }
+
+    function closeStory() {
+      const overlay = document.getElementById("storyOverlay");
+      overlay.classList.remove("show");
+      setTimeout(() => { overlay.style.display = "none"; }, 500);
+    }
+
+    function nextStory() {
+      currentStory = (currentStory + 1) % stories.length;
+      showStory(currentStory);
+    }
+
+    function prevStory() {
+      currentStory = (currentStory - 1 + stories.length) % stories.length;
+      showStory(currentStory);
+    }
+
+    function showMessage() {
+      const gallery = document.getElementById("gallery");
+      const message = document.getElementById("message");
+
+      gallery.style.opacity = 0;
+      setTimeout(() => {
+        gallery.style.display = "none";
+        message.style.display = "flex";
+        setTimeout(() => message.style.opacity = 1, 50);
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
